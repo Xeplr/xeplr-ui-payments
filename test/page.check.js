@@ -111,7 +111,7 @@ try {
 } finally {
   await browser.close()
   await dev.close()
-  const admin = require('knex')({ client: 'pg', connection: { database: 'postgres' } })
+  const admin = require('knex')({ client: 'pg', connection: { ...dev.pg, database: 'postgres' } })
   await admin.raw('DROP DATABASE IF EXISTS ??', [DB])
   await admin.destroy()
 }

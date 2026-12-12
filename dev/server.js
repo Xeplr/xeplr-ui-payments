@@ -23,11 +23,15 @@ const root = fileURLToPath(new URL('..', import.meta.url))
  */
 export async function startDev({ port = 19111, database = 'xeplr_ui_payments_dev', key, before } = {}) {
   const knexLib = require('knex')
-  const admin = knexLib({ client: 'pg', connection: { database: 'postgres' } })
+  // PG_HOST/PG_PORT/PG_USER/PG_PASSWORD when set (CI); else this machine's own Postgres as its user.
+  const PG = process.env.PG_HOST
+    ? { host: process.env.PG_HOST, port: Number(process.env.PG_PORT || 5432), user: process.env.PG_USER, password: process.env.PG_PASSWORD || '' }
+    : { user: os.userInfo().username }
+  const admin = knexLib({ client: 'pg', connection: { ...PG, database: 'postgres' } })
   const exists = await admin('pg_database').where({ datname: database }).first()
   if (!exists) await admin.raw('CREATE DATABASE ??', [database])
   await admin.destroy()
-  const knex = knexLib({ client: 'pg', connection: { database, user: os.userInfo().username } })
+  const knex = knexLib({ client: 'pg', connection: { ...PG, database } })
 
   const options = require('@xeplr/payments/options')
   const ran = await knex.raw("SELECT to_regclass('payment_options') AS t")
@@ -45,7 +49,7 @@ export async function startDev({ port = 19111, database = 'xeplr_ui_payments_dev
   app.use(vite.middlewares)
   const server = await new Promise((resolve) => { const s = app.listen(port, '127.0.0.1', () => resolve(s)) })
   const url = 'http://127.0.0.1:' + server.address().port
-  return { url, knex, close: async () => { server.close(); await vite.close(); await knex.destroy() } }
+  return { url, knex, pg: PG, close: async () => { server.close(); await vite.close(); await knex.destroy() } }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
