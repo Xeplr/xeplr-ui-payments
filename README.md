@@ -29,12 +29,12 @@ const api = createPaymentsApi({ fetch: authFetch, base: '/api/payments' })
 | Prop | |
 |---|---|
 | `api` | **Required.** `createPaymentsApi({ fetch, base })`: `base` is where the server mounted `options.router()` |
-| `webhookUrl` | `(gateway) => address`: the address to paste in the gateway's dashboard, shown under the keys. Left out, nothing is shown |
+| `webhookUrl` | `(gateway) => address`: the address to paste in the gateway's dashboard, shown under the keys. Point it where the server mounted `options.webhooks({ receive })` (e.g. `origin + '/api/payments/' + gateway + '/webhook'`): that route checks every call with the keys saved here, in the gateway's current mode. Left out, nothing is shown |
 | `title` | Heading (default "Payment options") |
 | `design` | Your own design, given `{ p, title, webhookUrl }` |
 | `urlKey`, `tabKey` | The query keys for the open gateway and the keys tab (default `gateway`, `keys`). A refresh lands on the same gateway and tab |
 
-**The server side** is `@xeplr/payments/options`: its migrations, `ENCRYPTION_KEY`, and `options.router({ requireApi })`. Its APIs and the **Payment options** menu are for **Super Admin only**: the keys move money for the whole app. See its README.
+**The server side** is `@xeplr/payments/options`: its migrations, `ENCRYPTION_KEY`, `options.router({ requireApi })` and `options.webhooks({ receive })`. Its APIs and the **Payment options** menu are for **Super Admin only**: the keys move money for the whole app. See its README.
 
 ## Use your own design
 
