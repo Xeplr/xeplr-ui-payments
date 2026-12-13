@@ -1,0 +1,92 @@
+/* The Payment options page. Follows the --xeplr-* theme (ui-account) when one is above it, dark otherwise; an app may still set the --xp-* variables. Every rule is scoped under .xeplr-payments. */
+.xeplr-payments {
+  --xp-bg: var(--xeplr-bg-primary, #0f1115);
+  --xp-card: var(--xeplr-bg-secondary, #171a21);
+  --xp-line: var(--xeplr-border-primary, #2a2f3a);
+  --xp-text: var(--xeplr-text-primary, #e6e8ee);
+  --xp-muted: var(--xeplr-text-secondary, #9aa3b2);
+  --xp-accent: var(--xeplr-accent, #4f8cff);
+  --xp-good: var(--xeplr-success, #3fb97a);
+  --xp-warn: var(--xeplr-warning, #e0a83e);
+  --xp-bad: var(--xeplr-danger, #ef5d5d);
+  --xp-input: var(--xeplr-input-bg, #10131a);
+  background: var(--xp-bg);
+  color: var(--xp-text);
+  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  padding: 20px 24px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.xeplr-payments *, .xeplr-payments *::before, .xeplr-payments *::after { box-sizing: border-box; }
+.xeplr-payments button {
+  font: inherit; color: var(--xp-text); background: var(--xp-card); border: 1px solid var(--xp-line);
+  border-radius: 6px; padding: 6px 12px; cursor: pointer; white-space: nowrap;
+}
+.xeplr-payments button:hover:not(:disabled) { border-color: var(--xp-accent); }
+.xeplr-payments button:disabled { opacity: 0.55; cursor: default; }
+.xeplr-payments .xeplr-payments-primary { background: var(--xp-accent); border-color: var(--xp-accent); color: var(--xeplr-accent-text, #fff); }
+
+.xeplr-payments .xeplr-payments-top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.xeplr-payments .xeplr-payments-title { font-size: 20px; margin: 0; }
+.xeplr-payments .xeplr-payments-grow { flex: 1; }
+.xeplr-payments .xeplr-payments-muted { color: var(--xp-muted); }
+.xeplr-payments .xeplr-payments-good { color: var(--xp-good); }
+.xeplr-payments .xeplr-payments-bad { color: var(--xp-bad); }
+
+.xeplr-payments .xeplr-payments-body { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 18px; margin-top: 16px; align-items: start; }
+@media (max-width: 760px) { .xeplr-payments .xeplr-payments-body { grid-template-columns: 1fr; } }
+
+.xeplr-payments .xeplr-payments-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.xeplr-payments .xeplr-payments-card { background: var(--xp-card); border: 1px solid var(--xp-line); border-radius: 8px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+.xeplr-payments .xeplr-payments-card.is-open { border-color: var(--xp-accent); box-shadow: inset 3px 0 0 var(--xp-accent); }
+.xeplr-payments .xeplr-payments-card-head, .xeplr-payments .xeplr-payments-card-foot { display: flex; align-items: center; gap: 8px; }
+.xeplr-payments .xeplr-payments-card-foot { justify-content: space-between; }
+.xeplr-payments .xeplr-payments-name { font-size: 15px; font-weight: 600; }
+.xeplr-payments .xeplr-payments-badge { font-size: 11px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--xp-accent); color: var(--xp-accent); }
+.xeplr-payments .xeplr-payments-id { font-size: 12px; color: var(--xp-muted); }
+.xeplr-payments .xeplr-payments-status { font-size: 12px; }
+.xeplr-payments .xeplr-payments-status.is-good { color: var(--xp-good); }
+.xeplr-payments .xeplr-payments-status.is-warn { color: var(--xp-warn); }
+.xeplr-payments .xeplr-payments-status.is-bad { color: var(--xp-bad); }
+.xeplr-payments .xeplr-payments-status.is-quiet { color: var(--xp-muted); }
+
+.xeplr-payments .xeplr-payments-switch { width: 38px; height: 22px; padding: 0; border-radius: 11px; position: relative; background: var(--xp-input); flex-shrink: 0; }
+.xeplr-payments .xeplr-payments-switch span { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--xp-muted); transition: left 0.15s; }
+.xeplr-payments .xeplr-payments-switch.is-on { background: var(--xp-good); border-color: var(--xp-good); }
+.xeplr-payments .xeplr-payments-switch.is-on span { left: 18px; background: #fff; }
+
+.xeplr-payments .xeplr-payments-mode { display: inline-flex; border: 1px solid var(--xp-line); border-radius: 6px; overflow: hidden; }
+.xeplr-payments .xeplr-payments-mode button { border: none; border-radius: 0; padding: 3px 12px; font-size: 12px; background: transparent; color: var(--xp-muted); }
+.xeplr-payments .xeplr-payments-mode button + button { border-left: 1px solid var(--xp-line); }
+.xeplr-payments .xeplr-payments-mode button.is-picked.is-test { background: var(--xp-warn); color: #1b1405; }
+.xeplr-payments .xeplr-payments-mode button.is-picked.is-live { background: var(--xp-good); color: #04170d; }
+
+.xeplr-payments .xeplr-payments-panel { background: var(--xp-card); border: 1px solid var(--xp-line); border-radius: 10px; padding: 18px 20px; min-width: 0; }
+.xeplr-payments .xeplr-payments-panel-head { display: flex; align-items: center; gap: 10px; min-height: 34px; }
+.xeplr-payments .xeplr-payments-panel-head h2 { margin: 0; font-size: 17px; }
+.xeplr-payments .xeplr-payments-tabs { display: flex; gap: 4px; margin-top: 14px; border-bottom: 1px solid var(--xp-line); }
+.xeplr-payments .xeplr-payments-tabs button { border: none; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--xp-muted); padding: 8px 14px; display: inline-flex; align-items: center; gap: 6px; }
+.xeplr-payments .xeplr-payments-tabs button.is-picked { color: var(--xp-text); border-bottom-color: var(--xp-accent); }
+.xeplr-payments .xeplr-payments-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--xp-good); }
+.xeplr-payments .xeplr-payments-banner { margin: 12px 0 4px; padding: 8px 12px; border-radius: 6px; font-size: 13px; background: rgba(224, 168, 62, 0.12); border: 1px solid rgba(224, 168, 62, 0.35); }
+.xeplr-payments .xeplr-payments-banner.is-live { background: rgba(63, 185, 122, 0.12); border-color: rgba(63, 185, 122, 0.35); }
+
+.xeplr-payments .xeplr-payments-group { border: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px 16px; }
+.xeplr-payments .xeplr-payments-group legend { grid-column: 1 / -1; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--xp-muted); padding: 0; margin-bottom: 8px; }
+.xeplr-payments .xeplr-payments-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.xeplr-payments .xeplr-payments-label { font-size: 13px; color: var(--xp-text); }
+.xeplr-payments .xeplr-payments-label em { font-style: normal; font-size: 11px; color: var(--xp-muted); margin-left: 4px; }
+.xeplr-payments .xeplr-payments-field input { font: inherit; color: var(--xp-text); background: var(--xp-input); border: 1px solid var(--xp-line); border-radius: 6px; padding: 7px 10px; width: 100%; }
+.xeplr-payments .xeplr-payments-field input:focus { outline: none; border-color: var(--xp-accent); }
+.xeplr-payments .xeplr-payments-field input[aria-invalid='true'] { border-color: var(--xp-bad); }
+.xeplr-payments .xeplr-payments-field input::placeholder { color: var(--xp-muted); }
+.xeplr-payments .xeplr-payments-help { font-size: 12px; color: var(--xp-muted); }
+.xeplr-payments .xeplr-payments-problem { font-size: 12px; color: var(--xp-bad); }
+
+.xeplr-payments .xeplr-payments-webhook { margin-top: 16px; padding: 10px 12px; border: 1px dashed var(--xp-line); border-radius: 6px; display: flex; flex-direction: column; gap: 4px; }
+.xeplr-payments .xeplr-payments-webhook code { font-size: 13px; word-break: break-all; color: var(--xp-text); }
+.xeplr-payments .xeplr-payments-result { min-height: 20px; margin-top: 14px; font-size: 13px; }
+.xeplr-payments .xeplr-payments-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+.xeplr-payments.xeplr-payments-broken { padding: 24px; }
+.xeplr-payments.xeplr-payments-broken h1 { font-size: 18px; color: var(--xp-bad); }
