@@ -1,6 +1,6 @@
 {
   "name": "@xeplr/ui-payments",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The Payment options page of a xeplr app: turn gateways on, pick the default, keep test and live keys side by side with a Test / Live switch per gateway, test keys without moving money. Over @xeplr/payments/options",
   "type": "module",
   "main": "src/index.js",
